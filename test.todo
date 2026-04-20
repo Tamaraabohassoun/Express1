@@ -1,0 +1,15 @@
+in the same project:
+
+1- create GET api the returns statistics on users (count, avg of age, the oldest user, the youngest user) called: `/api/users/statistics`
+
+2- add this api after `GET /api/users` and run the api in bowser, then move it after `/api/users/:id` and describe what you notice?
+
+When /api/users/statistics was placed BEFORE /api/usres/:id
+the statistics API worked perfectly,
+Express recognized "statistics" as a spacific route name and
+it returned the correct statistics data ,but
+when /api/users/statistics was placed AFTER /api/users/:id
+the statistics API stopped working,
+Express treated "statistics" as if it was an :id value ,
+it tried to find a user with id="statistics" instead of running the statistics function and
+I got a  "not found" error

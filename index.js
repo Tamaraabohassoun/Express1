@@ -26,6 +26,20 @@ app.get("/api/users", (req, res) => {
     res.status(200).json(users)
 })
 
+app.get("/api/users/statistics",(req,res)=>{
+    const count=users.length;
+    const avgOfAge=users.reduce((a,b)=>a+b.age,0)/count;
+    const oldestUser=users.reduce((a,b)=>a.age>b.age?a:b).name;
+    const youngestUser=users.reduce((a,b)=>a.age<b.age?a:b).name;
+    const user={
+        count:count,
+        avgOfAge:avgOfAge,
+        oldestUser:oldestUser,
+        youngestUser:youngestUser
+    };
+    res.status(200).json(user)
+})
+
 // Get User By ID
 app.get("/api/users/:id", (req, res) => {
     // +req.params.id -> Convert String to Number
@@ -41,6 +55,20 @@ app.get("/api/users/:id", (req, res) => {
 
     // If user is found, return 200 OK with user data
     res.status(200).json(user);
+})
+
+app.get("/api/users/statistics",(req,res)=>{
+    const count=users.length;
+    const avgOfAge=users.reduce((a,b)=>a+b.age,0)/count;
+    const oldestUser=users.reduce((a,b)=>a.age>b.age?a:b).name;
+    const youngestUser=users.reduce((a,b)=>a.age<b.age?a:b).name;
+    const user={
+        count:count,
+        avgOfAge:avgOfAge,
+        oldestUser:oldestUser,
+        youngestUser:youngestUser
+    };
+    res.status(200).json(user)
 })
 
 // Create User
